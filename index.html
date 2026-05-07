@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ULTRA SENSI</title>
+
+<style>
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ========================= */
+/* FUNDO */
+/* ========================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.82),
+        rgba(0,0,0,0.82)
+    ),
+    url("https://cdn.discordapp.com/attachments/1497012780849565806/1501538485520171059/file_00000000e06c71f598c322ccc8e25a2d.png?ex=69fd18f0&is=69fbc770&hm=db004709e9103dfc4bf1777842d04f47b1359331bb38d7e663210fa0da0e6fad&");
+
+    background-size:cover;
+    background-position:center;
+
+    filter:blur(6px);
+
+    z-index:-2;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 40px;
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(0,0,0,0.30);
+
+    border-bottom:
+    1px solid rgba(255,0,70,0.25);
+
+    z-index:999;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:900;
+    color:#ff003c;
+
+    text-shadow:
+    0 0 12px #ff003c,
+    0 0 24px #b700ff;
+
+    letter-spacing:2px;
+}
+
+nav{
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#b700ff;
+
+    text-shadow:
+    0 0 10px #b700ff;
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    text-align:center;
+
+    padding:120px 20px 50px;
+}
+
+.hero img{
+    width:270px;
+    border-radius:25px;
+
+    box-shadow:
+    0 0 35px #ff003c,
+    0 0 65px #b700ff;
+
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.hero h1{
+    margin-top:35px;
+
+    font-size:65px;
+
+    color:#ff003c;
+
+    text-shadow:
+    0 0 15px #ff003c,
+    0 0 35px #b700ff;
+}
+
+.hero p{
+    margin-top:20px;
+
+    max-width:800px;
+
+    font-size:18px;
+    line-height:1.8;
+
+    color:#d4d4d4;
+}
+
+.hero-buttons{
+    margin-top:35px;
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.btn{
+    border:none;
+    cursor:pointer;
+
+    padding:15px 35px;
+
+    border-radius:14px;
+
+    font-size:16px;
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.btn-red{
+    background:#ff003c;
+    color:white;
+
+    box-shadow:
+    0 0 20px #ff003c;
+}
+
+.btn-red:hover{
+    transform:scale(1.07);
+}
+
+.btn-purple{
+    background:#b700ff;
+    color:white;
+
+    box-shadow:
+    0 0 20px #b700ff;
+}
+
+.btn-purple:hover{
+    transform:scale(1.07);
+}
+
+/* ========================= */
+/* TITULOS */
+/* ========================= */
+
+.section-title{
+    text-align:center;
+
+    font-size:45px;
+
+    color:#ff003c;
+
+    margin-bottom:45px;
+
+    text-shadow:
+    0 0 12px #b700ff;
+}
+
+/* ========================= */
+/* PRODUTOS */
+/* ========================= */
+
+.products{
+    padding:90px 20px;
+}
+
+.products-grid{
+    max-width:1200px;
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:30px;
+}
+
+.product-card{
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:22px;
+
+    padding:30px;
+
+    backdrop-filter:blur(10px);
+
+    transition:0.3s;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.product-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:5px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ff003c,
+        #b700ff
+    );
+}
+
+.product-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+    0 0 20px rgba(255,0,60,0.4),
+    0 0 30px rgba(183,0,255,0.4);
+}
+
+.product-card h2{
+    color:#ff003c;
+
+    margin-bottom:15px;
+}
+
+.product-card p{
+    color:#d7d7d7;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+}
+
+.buy-button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #ff003c,
+        #b700ff
+    );
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.buy-button:hover{
+    transform:scale(1.03);
+}
+
+/* ========================= */
+/* CONTATO */
+/* ========================= */
+
+.contact{
+    padding:90px 20px;
+}
+
+.contact-box{
+
+    max-width:700px;
+
+    margin:auto;
+
+    background:
+    rgba(255,255,255,0.05);
+
+    border-radius:24px;
+
+    padding:40px;
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(10px);
+
+    text-align:center;
+}
+
+.contact-box h2{
+    color:#ff003c;
+
+    margin-bottom:20px;
+}
+
+.contact-box p{
+    margin:15px 0;
+
+    font-size:17px;
+
+    color:#d6d6d6;
+}
+
+.contact-box a{
+    color:#b700ff;
+
+    text-decoration:none;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+
+    margin-top:50px;
+
+    padding:25px;
+
+    text-align:center;
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border-top:
+    1px solid rgba(255,255,255,0.08);
+
+    color:#d4d4d4;
+}
+
+footer span{
+    color:#ff003c;
+    font-weight:bold;
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(0,0,0,0.85);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    z-index:9999;
+}
+
+.modal-content{
+
+    width:100%;
+    max-width:520px;
+
+    background:#111;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    animation:show 0.3s ease;
+}
+
+@keyframes show{
+
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.modal-content h2{
+
+    color:#ff003c;
+
+    margin-bottom:20px;
+}
+
+.modal-content p{
+    color:#d8d8d8;
+
+    line-height:1.7;
+}
+
+.modal-content ul{
+
+    margin:20px 0 25px 20px;
+}
+
+.modal-content li{
+
+    margin-bottom:10px;
+
+    color:#d7d7d7;
+}
+
+.buy-options{
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+    margin-top:25px;
+}
+
+.buy-options a{
+    text-decoration:none;
+}
+
+.buy-options button{
+    width:100%;
+}
+
+/* ========================= */
+/* RESPONSIVO */
+/* ========================= */
+
+@media(max-width:700px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        ULTRA SENSI
+    </div>
+
+    <nav>
+
+        <a href="#produtos">
+            Produtos
+        </a>
+
+        <a href="#contato">
+            Contato
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <img src="https://cdn.discordapp.com/attachments/1497012780849565806/1501538485520171059/file_00000000e06c71f598c322ccc8e25a2d.png?ex=69fd18f0&is=69fbc770&hm=db004709e9103dfc4bf1777842d04f47b1359331bb38d7e663210fa0da0e6fad&">
+
+    <h1>
+        ULTRA SENSI
+    </h1>
+
+    <p>
+        O melhor painel de sensibilidade profissional para
+        Android, iOS e Emulador com visual moderno,
+        otimização avançada e desempenho extremo.
+    </p>
+
+    <div class="hero-buttons">
+
+        <button class="btn btn-red"
+        onclick="scrollProdutos()">
+
+            Ver Produtos
+
+        </button>
+
+        <button class="btn btn-purple"
+        onclick="scrollContato()">
+
+            Contato
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PRODUTOS -->
+
+<section class="products" id="produtos">
+
+    <h1 class="section-title">
+        PRODUTOS
+    </h1>
+
+    <div class="products-grid">
+
+        <!-- 1 -->
+
+        <div class="product-card">
+
+            <h2>
+                Sensi Emulador
+            </h2>
+
+            <p>
+                Sensibilidade profissional para emuladores.
+            </p>
+
+            <button class="buy-button"
+            onclick="abrirModal('Sensi Emulador')">
+
+                Comprar Produto
+
+            </button>
+
+        </div>
+
+        <!-- 2 -->
+
+        <div class="product-card">
+
+            <h2>
+                Auxílio Emulador
+            </h2>
+
+            <p>
+                Auxílio completo para desempenho em emuladores.
+            </p>
+
+            <button class="buy-button"
+            onclick="abrirModal('Auxílio Emulador')">
+
+                Comprar Produto
+
+            </button>
+
+        </div>
+
+        <!-- 3 -->
+
+        <div class="product-card">
+
+            <h2>
+                Sensi Android
+            </h2>
+
+            <p>
+                Sensibilidade avançada para Android.
+            </p>
+
+            <button class="buy-button"
+            onclick="abrirModal('Sensi Android')">
+
+                Comprar Produto
+
+            </button>
+
+        </div>
+
+        <!-- 4 -->
+
+        <div class="product-card">
+
+            <h2>
+                Auxílio Android
+            </h2>
+
+            <p>
+                Auxílio otimizado para Android.
+            </p>
+
+            <button class="buy-button"
+            onclick="abrirModal('Auxílio Android')">
+
+                Comprar Produto
+
+            </button>
+
+        </div>
+
+        <!-- 5 -->
+
+        <div class="product-card">
+
+            <h2>
+                Sensi iOS
+            </h2>
+
+            <p>
+                Sensibilidade profissional para iPhone/iOS.
+            </p>
+
+            <button class="buy-button"
+            onclick="abrirModal('Sensi iOS')">
+
+                Comprar Produto
+
+            </button>
+
+        </div>
+
+        <!-- 6 -->
+
+        <div class="product-card">
+
+            <h2>
+                Auxílio iOS
+            </h2>
+
+            <p>
+                Auxílio avançado para iOS.
+            </p>
+
+            <button class="buy-button"
+            onclick="abrirModal('Auxílio iOS')">
+
+                Comprar Produto
+
+            </button>
+
+        </div>
+
+        <!-- 7 -->
+
+        <div class="product-card">
+
+            <h2>
+                Pack Sensi iOS/Mobile
+            </h2>
+
+            <p>
+                Pack premium com sensibilidades avançadas.
+            </p>
+
+            <button class="buy-button"
+            onclick="abrirModal('Pack Sensi iOS/Mobile')">
+
+                Comprar Produto
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTATO -->
+
+<section class="contact" id="contato">
+
+    <h1 class="section-title">
+        CONTATO
+    </h1>
+
+    <div class="contact-box">
+
+        <h2>
+            Fale Conosco
+        </h2>
+
+        <p>
+            WhatsApp:
+            <strong>
+                +55 (82) 91799920
+            </strong>
+        </p>
+
+        <p>
+
+            Instagram:
+
+            <a href="https://www.instagram.com/__wesleyxn_7?igsh=YzBtcDNyOHh4bHJr"
+            target="_blank">
+
+                @__wesleyxn_7
+
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    Criado por
+    <span>
+        Vitinho, kelvin e Dumal
+    </span>
+
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <h2 id="productName">
+            Produto
+        </h2>
+
+        <p>
+
+            Produto profissional otimizado para melhorar
+            sua gameplay e desempenho competitivo.
+
+        </p>
+
+        <ul>
+
+            <li>
+                Melhor precisão
+            </li>
+
+            <li>
+                Gameplay otimizada
+            </li>
+
+            <li>
+                Configuração avançada
+            </li>
+
+            <li>
+                Atualizações frequentes
+            </li>
+
+        </ul>
+
+        <h3 style="
+        color:#b700ff;
+        margin-bottom:20px;
+        ">
+
+            Comprar em:
+
+        </h3>
+
+        <div class="buy-options">
+
+            <!-- DISCORD -->
+
+            <a href="https://discord.gg/EUZpMcxMg"
+            target="_blank">
+
+                <button class="btn btn-red">
+
+                    Discord
+
+                </button>
+
+            </a>
+
+            <!-- WHATSAPP -->
+
+            <a href="https://wa.me/558291799920"
+            target="_blank">
+
+                <button class="btn btn-purple">
+
+                    WhatsApp
+
+                </button>
+
+            </a>
+
+            <!-- INSTAGRAM -->
+
+            <a href="https://www.instagram.com/__wesleyxn_7?igsh=YzBtcDNyOHh4bHJr"
+            target="_blank">
+
+                <button class="btn btn-red">
+
+                    Instagram do Dumal
+
+                </button>
+
+            </a>
+
+            <!-- CARRINHO -->
+
+            <button class="btn btn-purple"
+            onclick="carrinho()">
+
+                Carrinho
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* ========================= */
+/* SCROLL */
+/* ========================= */
+
+function scrollProdutos(){
+
+    document
+    .getElementById("produtos")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+function scrollContato(){
+
+    document
+    .getElementById("contato")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+
+function abrirModal(produto){
+
+    document
+    .getElementById("modal")
+    .style.display = "flex";
+
+    document
+    .getElementById("productName")
+    .innerText = produto;
+}
+
+/* FECHAR */
+
+window.onclick = function(e){
+
+    const modal =
+    document.getElementById("modal");
+
+    if(e.target == modal){
+
+        modal.style.display = "none";
+    }
+}
+
+/* CARRINHO */
+
+function carrinho(){
+
+    alert("Carrinho indisponível.");
+}
+
+/* ========================= */
+/* PARTICULAS */
+/* ========================= */
+
+for(let i = 0; i < 40; i++){
+
+    const particle =
+    document.createElement("div");
+
+    particle.style.position = "fixed";
+
+    particle.style.width = "4px";
+    particle.style.height = "4px";
+
+    particle.style.borderRadius = "50%";
+
+    particle.style.background =
+    i % 2 == 0
+    ? "#ff003c"
+    : "#b700ff";
+
+    particle.style.left =
+    Math.random() * innerWidth + "px";
+
+    particle.style.top =
+    Math.random() * innerHeight + "px";
+
+    particle.style.opacity = "0.4";
+
+    particle.style.zIndex = "-1";
+
+    document.body.appendChild(particle);
+
+    setInterval(()=>{
+
+        particle.style.transform =
+        `translate(
+        ${(Math.random()-0.5)*120}px,
+        ${(Math.random()-0.5)*120}px
+        )`;
+
+    },2000);
+}
+
+</script>
+
+</body>
+</html>
